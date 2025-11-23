@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>505letter - Ana Sayfa</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="header-top-content">
+                <div class="logo">505letter</div>
+                <div class="header-search">
+                    <input 
+                        type="text" 
+                        id="header-search-input" 
+                        placeholder="Film, tür veya oyuncu ara..."
+                    >
+                </div>
+            </div>
+        </div>
+        <nav class="nav-main">
+            <div class="nav-main-content">
+                <ul class="nav-links">
+                    <li><a href="{% url 'index' %}">Ana Sayfa</a></li>
+                    <li><a href="{% url 'popular' %}">Popüler Filmler</a></li>
+                    <li><a href="{% url 'latest' %}">Son Çıkanlar</a></li>
+                    <li><a href="{% url 'contact' %}">İletişim</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1>Tüm Filmler</h1>
+        <p style="color: #666; margin-bottom: 2rem;">Film koleksiyonumuzdaki tüm filmler</p>
+        
+        <div id="films-container" class="films-grid">
+            <!----> 
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>505letter</h3>
+                <p>En sevdiğiniz filmleri keşfedin ve yorumlarınızı paylaşın. Geniş film koleksiyonumuzda aradığınızı bulun.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Hızlı Linkler</h3>
+                <a href="{% url 'index' %}">Ana Sayfa</a>
+                <a href="{% url 'popular' %}">Popüler Filmler</a>
+                <a href="{% url 'latest' %}">Son Çıkanlar</a>
+                <a href="{% url 'contact' %}">İletişim</a>
+            </div>
+            <div class="footer-section">
+                <h3>İletişim</h3>
+                <p>Email: info@505letter.com</p>
+                <p>Tel: +90 (212) 123 45 67</p>
+                <p>Adres: İstanbul, Türkiye</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 505letter. Tüm hakları saklıdır.</p>
+            <div class="social-links">
+                <a href="https://www.instagram.com/letterboxd/" title="Facebook">f</a>
+                <a href="https://www.instagram.com/letterboxd/" title="Twitter">t</a>
+                <a href="https://www.instagram.com/letterboxd/" title="Instagram">i</a>
+            </div>
+        </div>
+    </footer>
+    <script src="{% static 'js/main.js' %}?v=2"></script>
+</body>
+</html>
+

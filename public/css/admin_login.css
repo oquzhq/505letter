@@ -1,0 +1,117 @@
+/* Admin Login  */
+:root {
+    --bg-color: #F8F6F1;
+    --text-color: #1A1A1A;
+    --accent-color: #C4473A;
+    --border-color: #E0DED8;
+    --primary-font: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+}
+
+body.login {
+    background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%) !important;
+    font-family: var(--primary-font);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+#header { display: none; }
+
+.login #container {
+    background: #ffffff !important;
+    border: none !important;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 420px;
+    margin: 0;
+    padding: 2.5rem;
+}
+
+.login #content-main {
+    padding: 0;
+}
+
+#branding h1 {
+    padding: 0;
+    margin: 0 0 2.5rem 0;
+    font-family: 'Playfair Display', serif; 
+    font-size: 48px; 
+    font-weight: 800;
+    text-align: center;
+    color: var(--text-color);
+}
+
+#branding h1 a {
+    color: inherit !important; 
+    text-decoration: none;
+}
+
+.login .form-row {
+    padding: 0;
+    margin-bottom: 1.25rem;
+}
+
+.login label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #555;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.login input[type="text"],
+.login input[type="password"] {
+    background: #f7f7f7;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    padding: 14px;
+    width: 100%;
+    box-sizing: border-box;
+    transition: all 0.2s ease-in-out;
+}
+
+.login input[type="text"]:focus,
+.login input[type="password"]:focus {
+    border-color: var(--accent-color);
+    background: #fff;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(196, 71, 58, 0.2);
+}
+
+.submit-row {
+    padding: 0 !important;
+    margin-top: 2rem;
+}
+
+.login .submit-row input {
+    width: 100%;
+    background: var(--accent-color) !important;
+    color: #fff !important;
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    letter-spacing: 0.5px;
+}
+
+.login .submit-row input:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(196, 71, 58, 0.3);
+}
+
+.login .password-reset-link {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 14px;
+}
+
+.login .password-reset-link a {
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: 600;
+}

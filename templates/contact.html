@@ -1,0 +1,169 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İletişim - 505letter</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="header-top-content">
+                <div class="logo">505letter</div>
+                <div class="header-search">
+                    <input 
+                        type="text" 
+                        id="header-search-input" 
+                        placeholder="Film, tür veya oyuncu ara..."
+                    >
+                </div>
+            </div>
+        </div>
+        <nav class="nav-main">
+            <div class="nav-main-content">
+                <ul class="nav-links">
+                    <li><a href="{% url 'index' %}">Ana Sayfa</a></li>
+                    <li><a href="{% url 'popular' %}">Popüler Filmler</a></li>
+                    <li><a href="{% url 'latest' %}">Son Çıkanlar</a></li>
+                    <li><a href="{% url 'contact' %}">İletişim</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1>İletişim</h1>
+        
+        <div class="contact-section">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h4>Email</h4>
+                    <p>info@filmarsivi.com</p>
+                </div>
+                <div class="contact-item">
+                    <h4>Telefon</h4>
+                    <p>+90 (212) 123 45 67</p>
+                </div>
+                <div class="contact-item">
+                    <h4>Adres</h4>
+                    <p>İstanbul, Türkiye</p>
+                </div>
+            </div>
+
+            <form id="contact-form" class="comment-form">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="contact-name">Adınız Soyadınız *</label>
+                    <input 
+                        type="text" 
+                        id="contact-name" 
+                        name="name" 
+                        required
+                        placeholder="Adınızı ve soyadınızı girin"
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="contact-email">Email *</label>
+                    <input 
+                        type="email" 
+                        id="contact-email" 
+                        name="email" 
+                        required
+                        placeholder="Email adresinizi girin"
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="contact-subject">Konu *</label>
+                    <input 
+                        type="text" 
+                        id="contact-subject" 
+                        name="subject" 
+                        required
+                        placeholder="Mesaj konusunu girin"
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="contact-message">Mesajınız *</label>
+                    <textarea 
+                        id="contact-message" 
+                        name="message" 
+                        required
+                        rows="6"
+                        placeholder="Mesajınızı yazın..."
+                    ></textarea>
+                </div>
+                <button type="submit" class="btn">Mesaj Gönder</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>505letter</h3>
+                <p>En sevdiğiniz filmleri keşfedin ve yorumlarınızı paylaşın. Geniş film koleksiyonumuzda aradığınızı bulun.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Hızlı Linkler</h3>
+                <a href="{% url 'index' %}">Ana Sayfa</a>
+                <a href="{% url 'popular' %}">Popüler Filmler</a>
+                <a href="{% url 'latest' %}">Son Çıkanlar</a>
+                <a href="{% url 'contact' %}">İletişim</a>
+            </div>
+            <div class="footer-section">
+                <h3>İletişim</h3>
+                <p>Email: info@505letter.com</p>
+                <p>Tel: +90 (212) 123 45 67</p>
+                <p>Adres: İstanbul, Türkiye</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 505letter. Tüm hakları saklıdır.</p>
+            <div class="social-links">
+                               <a href="https://www.instagram.com/letterboxd/" title="Facebook">f</a>
+                <a href="https://www.instagram.com/letterboxd/" title="Twitter">t</a>
+                <a href="https://www.instagram.com/letterboxd/" title="Instagram">i</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/header-footer.js' %}?v=2"></script>
+    <script>
+        document.getElementById('contact-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = {
+                name: document.getElementById('contact-name').value,
+                email: document.getElementById('contact-email').value,
+                subject: document.getElementById('contact-subject').value,
+                message: document.getElementById('contact-message').value,
+            };
+
+            const csrftoken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+
+            try {
+                const response = await fetch('/api/contact/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': csrftoken,
+                    },
+                    body: JSON.stringify(formData),
+                });
+
+                if (response.ok) {
+                    alert('Mesajınız başarıyla gönderildi!');
+                    e.target.reset();
+                } else {
+                    alert('Mesaj gönderilirken bir hata oluştu.');
+                }
+            } catch (error) {
+                alert('Bir hata oluştu. Lütfen daha sonra tekrar deneyin.');
+            }
+        });
+    </script>
+</body>
+</html>
+
